@@ -219,7 +219,7 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
       <div class="seg" role="group" aria-label="Whose cost to show">
         <button type="button" id="view-group" data-view="group">Whole group</button>
         <button type="button" id="view-our" data-view="our">Team Hanvika</button>
-        <button type="button" id="view-sis" data-view="sis">Team Geethika & Rithika</button>
+        <button type="button" id="view-sis" data-view="sis">Team Geethika & Satwika</button>
       </div>
       <div class="seg" role="group" aria-label="How we travel between cities">
         <button type="button" id="mode-car" data-mode="car">One car</button>
@@ -244,7 +244,7 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
         <p class="muted small" id="our-meta">3 train berths · 1 room · baby travels free</p>
       </div>
       <div class="fam">
-        <h3>Team Geethika &amp; Rithika</h3>
+        <h3>Team Geethika &amp; Satwika</h3>
         <div class="people"><span class="person">Dad</span><span class="person">Mom</span><span class="person">Daughter, 12</span><span class="person">Daughter, 10</span></div>
         <div class="amt num" id="sum-sis">₹0</div>
         <p class="muted small">4 train berths · 1 room</p>
@@ -360,8 +360,8 @@ const MEMBERS = [
   { id: "mom", name: "Mom", fam: "our", kind: "adult" },
   { id: "gma", name: "Grandma", fam: "our", kind: "adult", senior: true },
   { id: "baby", name: "Baby", fam: "our", kind: "infant", age: 0 },
-  { id: "sis", name: "Geethika & Rithika's Mom", fam: "sis", kind: "adult" },
-  { id: "bil", name: "Geethika & Rithika's Dad", fam: "sis", kind: "adult" },
+  { id: "sis", name: "Geethika & Satwika's Mom", fam: "sis", kind: "adult" },
+  { id: "bil", name: "Geethika & Satwika's Dad", fam: "sis", kind: "adult" },
   { id: "n12", name: "Girl (12)", fam: "sis", kind: "child", age: 12 },
   { id: "n10", name: "Girl (10)", fam: "sis", kind: "child", age: 10 },
 ];
@@ -702,7 +702,7 @@ function split(lines) { return lines.reduce((s, x) => ({ our: s.our + x.our, sis
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const viewKey = () => state.view;
-const VIEW_LABEL = { group: "Whole group", our: "Team Hanvika", sis: "Team Geethika & Rithika" };
+const VIEW_LABEL = { group: "Whole group", our: "Team Hanvika", sis: "Team Geethika & Satwika" };
 function credit(key) { const c = CREDITS[key]; if (!c) return ""; return `<span class="credit">${esc(c.artist || "Wikimedia Commons")} · ${esc(c.license || "")}</span>`; }
 function gmapsDir(stops) {
   const q = s => encodeURIComponent(s);
@@ -775,7 +775,7 @@ function actCard(d, id) {
 /* ================= render: totals & tables ================= */
 function costTable(lines, showDay) {
   const v = viewKey();
-  const head = `<tr>${showDay ? "<th>Day</th>" : ""}<th>What</th><th class="r">Team Hanvika</th><th class="r">Team Geethika & Rithika</th><th class="r">Group</th></tr>`;
+  const head = `<tr>${showDay ? "<th>Day</th>" : ""}<th>What</th><th class="r">Team Hanvika</th><th class="r">Team Geethika & Satwika</th><th class="r">Group</th></tr>`;
   const rows = lines.filter(x => x.group).map(x => `<tr>${showDay ? `<td>${x.day || "—"}</td>` : ""}<td>${esc(x.label)} <span class="pill ${x.live ? "live" : ""}">${x.live ? "live" : esc(x.src)}</span></td><td class="r">${inr(x.our)}</td><td class="r">${inr(x.sis)}</td><td class="r">${inr(x.group)}</td></tr>`).join("");
   const s = split(lines);
   return head + rows + `<tr class="sum">${showDay ? "<td></td>" : ""}<td>Total</td><td class="r">${inr(s.our)}</td><td class="r">${inr(s.sis)}</td><td class="r">${inr(s.group)}</td></tr>`;
@@ -825,7 +825,7 @@ function update() {
   const max = Math.max(...order.map(([, c]) => c[v]), 1);
   document.getElementById("cats").innerHTML = order.map(([k, c]) => `<div class="catrow"><span>${esc(k)}</span><span class="catbar"><i style="width:${c[v] / max * 100}%"></i></span><b class="num" style="text-align:right">${inr(c[v])}</b></div>`).join("");
   document.getElementById("cost-sub").textContent = `${VIEW_LABEL[v]} · ${t === "budget" ? "Budget" : "Mid-range"} · ${inr(tot[v])} in total`;
-  document.getElementById("cat-table").innerHTML = `<tr><th>Category</th><th class="r">Team Hanvika</th><th class="r">Team Geethika & Rithika</th><th class="r">Group</th></tr>` +
+  document.getElementById("cat-table").innerHTML = `<tr><th>Category</th><th class="r">Team Hanvika</th><th class="r">Team Geethika & Satwika</th><th class="r">Group</th></tr>` +
     order.map(([k, c]) => `<tr><td>${esc(k)}</td><td class="r">${inr(c.our)}</td><td class="r">${inr(c.sis)}</td><td class="r">${inr(c.group)}</td></tr>`).join("") +
     `<tr class="sum"><td>Total</td><td class="r">${inr(tot.our)}</td><td class="r">${inr(tot.sis)}</td><td class="r">${inr(tot.group)}</td></tr>`;
   renderTrains();
