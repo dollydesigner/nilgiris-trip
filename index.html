@@ -207,6 +207,10 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
 }
 </style>
 
+<style>
+.bar .seg[aria-label="Budget level"], .bar .seg[aria-label="Whose cost to show"], .bar .tot,
+.fams .amt, .fam.total, details.cost, .who, #cost-sub, #cats, #cat-table { display: none !important; }
+</style>
 </head>
 <body>
 <div class="bar" role="region" aria-label="Trip controls">
@@ -256,7 +260,7 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
         <p class="muted small" id="sum-tier">Budget plan · includes 10% buffer</p>
       </div>
     </div>
-    <p class="note"><b>How we split:</b> things we share (the car, driver, tolls, cabs, boats) are split <b>50 / 50</b> between the two families. Train tickets, food and entry tickets are paid per person. Each family pays for its own room. Tap the places you want on each day and the costs change.</p>
+    
   </header>
 
   <section aria-labelledby="map-h">
@@ -293,7 +297,7 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
     <p class="note" style="margin-top:12px"><b>Booked ✓</b> 7 berths in <b>2A</b> on both trains, with Hanvika added as an infant. Check the PNR status a few days before each journey; 07234 is a special train, so also confirm it is still running.</p>
   </section>
 
-  <section aria-labelledby="cost-h">
+  <section aria-labelledby="cost-h" hidden>
     <div class="sec-head">
       <div class="eyebrow">Money</div>
       <h2 id="cost-h">Where the money goes</h2>
@@ -328,19 +332,10 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
 
   <section aria-labelledby="src-h">
     <div class="sec-head">
-      <div class="eyebrow">Fine print</div>
-      <h2 id="src-h">Where these numbers come from</h2>
+      <div class="eyebrow">Photos</div>
+      <h2 id="src-h">Photo credits</h2>
     </div>
-    <div class="note" style="display:grid;gap:8px">
-      <p><span class="pill live">live</span> Train fares and seats: confirmtkt, 28 Nov 2026.</p>
-      <p><span class="pill live">live</span> Hotels: MakeMyTrip search, 28 Nov 2026, for 1 room with 3 adults per night, taxes and fees included. Both families get one room each. The Budget pick is the cheapest well-rated stay; the Mid-range pick is a highly rated 3-star or homestay.</p>
-      <p><span class="pill live">live</span> Car: MakeMyTrip outstation round trip from Bengaluru, 26 Dec 10 am to 2 Jan. Innova ₹41,885 or Innova Crysta ₹47,833, with 2,000 km, fuel, and the driver's food and stay included. Not included: tolls (about ₹905), interstate tax (about ₹4,000) and parking. Extra km cost ₹18/km. MakeMyTrip lists 6 seats, so confirm with the operator that 8 people (the girls sharing) is OK.</p>
-      <p><span class="pill live">live</span> "2 sedans": each family books its own car on MakeMyTrip for the same 8 days. Dzire/Etios CNG ₹26,660 (Budget) or diesel ₹29,180 (Mid-range), 2,000 km, fuel and driver included; tolls, interstate tax and parking extra. Each family pays only its own car; 4 seats fits each family exactly.</p>
-      <p><span class="pill live">live</span> Eluru ↔ Vijayawada: Uber Go Intercity was ₹1,336 per car. We need 2 cars.</p>
-      <p><span class="pill live">live</span> "Bus where easy": government buses only on legs that are direct, by day, bookable on redBus and free of ghat roads. Those are APSRTC Eluru ↔ Vijayawada (₹101 Super Luxury out, ₹122 Indra AC back) and KSRTC Mysuru → Madikeri (₹200). Fares are from redBus, read 29 Nov 2026 for 5 Dec; seats for our dates open about 30 days ahead. Girls pay half; Grandma 25% off. Every other leg is a cab (estimates scaled from live Uber fares), because of night travel, bus changes, ghat roads or the train connection.</p>
-      <p><span class="pill">estimate</span> Entry tickets and food: public tourism sites and guides, checked 28 Nov 2026. Food is economical: tiffin centres and local meals.</p>
-    </div>
-    <h3 style="margin:18px 0 8px">Photo credits (Wikimedia Commons)</h3>
+    <p class="muted small">All photos from Wikimedia Commons.</p>
     <div class="credits" id="credits"></div>
   </section>
 
@@ -701,7 +696,7 @@ function costLines() {
 function split(lines) { return lines.reduce((s, x) => ({ our: s.our + x.our, sis: s.sis + x.sis, group: s.group + x.group }), { our: 0, sis: 0, group: 0 }); }
 
 /* ================= render helpers ================= */
-const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const inr = n => "";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const viewKey = () => state.view;
 const VIEW_LABEL = { group: "Whole group", our: "Team Hanvika", sis: "Team Geethika & Satwika" };
@@ -724,7 +719,7 @@ function renderDays() {
         <div class="daynum"><b>Day ${d.n}</b><span>${d.date}</span></div>
         <h3>${esc(d.title)}</h3>
         <div class="legs" id="legs-car-${d.n}">${d.legs.map(l => `<div class="leg ${l.m === "train" ? "train" : ""}"><span class="ic" aria-hidden="true">${l.m === "train" ? "RAIL" : "ROAD"}</span><div><div>${esc(l.t)}</div><div class="when">${esc(l.w)}</div></div></div>`).join("")}</div>
-        <div class="legs" id="legs-bus-${d.n}" hidden>${d.legs.filter(l => l.m === "train").map(l => `<div class="leg train"><span class="ic" aria-hidden="true">RAIL</span><div><div>${esc(l.t)}</div><div class="when">${esc(l.w)}</div></div></div>`).join("")}${(d.bus || BUS[d.n] || []).map(b => `<div class="leg"><span class="ic" aria-hidden="true">${b.sh != null ? "CAB" : "BUS"}</span><div><div>${esc(b.t)}</div><div class="when">${b.sh != null ? "₹" + b.sh.toLocaleString("en-IN") + " shared" : "₹" + b.a + " adult · ₹" + b.c + " girls · ₹" + b.s + " Grandma"}${b.live ? " · redBus fare" : " · estimate"}</div></div></div>`).join("")}${BUS_WARN[d.n] ? `<div class="warn">${esc(BUS_WARN[d.n])}</div>` : ""}</div>
+        <div class="legs" id="legs-bus-${d.n}" hidden>${d.legs.filter(l => l.m === "train").map(l => `<div class="leg train"><span class="ic" aria-hidden="true">RAIL</span><div><div>${esc(l.t)}</div><div class="when">${esc(l.w)}</div></div></div>`).join("")}${(d.bus || BUS[d.n] || []).map(b => `<div class="leg"><span class="ic" aria-hidden="true">${b.sh != null ? "CAB" : "BUS"}</span><div><div>${esc(b.t)}</div></div></div>`).join("")}${BUS_WARN[d.n] ? `<div class="warn">${esc(BUS_WARN[d.n])}</div>` : ""}</div>
         <a class="maplink" href="${gmapsDir(d.route)}" target="_blank" rel="noopener">Open today's route in Google Maps ↗</a>
       </div>
     </div>
@@ -766,9 +761,9 @@ function actCard(d, id) {
     ${IMG[a.img] ? `<img src="${IMG[a.img]}" alt="" loading="lazy">` : `<span></span>`}
     <div class="a-in">
       <div class="a-name"><span>${esc(a.name)}</span><span class="tick" aria-hidden="true">${on ? "✓" : ""}</span></div>
-      <div class="a-meta">${hrs(a.hrs)} · ${price}${extra}</div>
+      <div class="a-meta">${hrs(a.hrs)}</div>
       <div class="tags">${tags.map(tg => `<span class="tag ${bad(tg) ? "bad" : ""}">${esc(tg)}</span>`).join("")}</div>
-      <div class="a-meta">${esc(a.note)}</div>
+      <div class="a-meta">${esc(a.note.replace(/\s*\(?[^.;(]*₹[\d,]+[^.;)]*\)?/g, ""))}</div>
       ${whoSel}
     </div>
   </div>`;
@@ -804,7 +799,7 @@ function update() {
     document.getElementById(`cost-amt-${d.n}`).textContent = inr(ds[v]);
     document.getElementById(`cost-hint-${d.n}`).textContent = `· ${VIEW_LABEL[v].toLowerCase()} · tap for details`;
     document.getElementById(`cost-tbl-${d.n}`).innerHTML = costTable(dl, false);
-    if (d.hotel) { const h = HOTEL[d.hotel][t]; document.getElementById(`hotel-${d.n}`).innerHTML = `<b style="text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)">${esc(h.name)}</b><br><span class="small muted">${esc(h.area)} · ★ ${esc(h.rating)}<br>${inr(h.price)} per room per night (3 adults, incl. taxes) × 2 rooms <span class="pill live">MakeMyTrip live</span></span>`; }
+    if (d.hotel) { const h = HOTEL[d.hotel][t]; document.getElementById(`hotel-${d.n}`).innerHTML = `<b style="text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)">${esc(h.name)}</b><br><span class="small muted">${esc(h.area)} · ★ ${esc(h.rating)}</span>`; }
     if (d.options) renderDayMap(d);
     if (d.options) {
       const used = (state.picks[d.n] || []).reduce((s, id) => s + A[id].hrs, 0);
@@ -844,7 +839,7 @@ function renderTrains() {
     <div class="small muted">${x.d} · ${x.cls}</div>
     <div class="tn">${x.no} ${esc(x.name)}</div>
     <div class="route"><span>${esc(x.from)}<br><span class="muted small">${x.ft}</span></span><span>→</span><span>${esc(x.to)}<br><span class="muted small">${x.tt}</span></span></div>
-    <div class="small">${x.dur} · ₹${x.fare.toLocaleString("en-IN")} per berth × ${state.withGma ? 7 : 6} = <b>${inr(x.fare * (state.withGma ? 7 : 6))}</b></div>
+    <div class="small">${x.dur}</div>
     <div class="small"><span class="pill live">${x.seats}</span> <span class="muted">${x.food}</span></div></div>`).join("");
 }
 
