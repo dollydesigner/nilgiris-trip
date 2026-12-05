@@ -286,11 +286,11 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
 
   <section aria-labelledby="trains-h">
     <div class="sec-head">
-      <div class="eyebrow">Book on IRCTC</div>
+      <div class="eyebrow">Booked ✓</div>
       <h2 id="trains-h">Our two trains</h2>
     </div>
     <div class="trains" id="trains"></div>
-    <p class="note" style="margin-top:12px">Book <b>7 berths</b> (both girls need a berth, so both pay full fare) and add Baby in the <b>Infant</b> section, which is free. Choose <b>Lower berth</b> for Grandma and Mom. Seats checked live on confirmtkt, 28 Nov 2026: 17211 had 198 berths free in 3A, and 07234 had 84 free in 2A.</p>
+    <p class="note" style="margin-top:12px"><b>Booked ✓</b> 7 berths in <b>2A</b> on both trains, with Hanvika added as an infant. Check the PNR status a few days before each journey; 07234 is a special train, so also confirm it is still running.</p>
   </section>
 
   <section aria-labelledby="cost-h">
@@ -311,9 +311,9 @@ footer { padding-block: 30px 50px; color: var(--ink-2); font-size: 0.86rem; }
       <h2 id="pack-h">Checklist</h2>
     </div>
     <ul class="check">
-      <li>Book both trains now: 7 berths each, Baby added as an infant</li>
+      <li><s>Book both trains: 7 berths each, Hanvika added as an infant</s> ✓ booked in 2A</li>
       <li>Ooty <b>e-pass</b> for our car (epass.tnega.org), needed to enter the Nilgiris</li>
-      <li>Wonderla tickets online, on the weekday price for Mon 28 Dec</li>
+      <li><s>Wonderla tickets for Mon 28 Dec</s> ✓ booked</li>
       <li>Book the hotels shown for 31 Dec and 1 Jan first; Ooty on New Year night is the most expensive</li>
       <li>Sweaters, caps and socks for everyone: Ooty nights can drop to 5 °C</li>
       <li>Baby: warm blanket, food, flask of hot water, diapers (not counted in costs)</li>
@@ -375,8 +375,9 @@ const TODAY = "28 Nov 2026";
 /* ================= prices (₹) ================= */
 const P = {
   // trains: live confirmtkt fares, 28 Nov 2026 (budget = 3A, mid = 2A)
-  trainOut: { budget: 1060, mid: 1500, cls: { budget: "3A (AC 3-tier)", mid: "2A (AC 2-tier)" } },
-  trainBack: { budget: 1840, mid: 2520, cls: { budget: "3A (AC 3-tier)", mid: "2A (AC 2-tier)" } },
+  // BOOKED: both trains in 2A (fares from confirmtkt)
+  trainOut: { budget: 1500, mid: 1500, cls: { budget: "2A (AC 2-tier) · booked", mid: "2A (AC 2-tier) · booked" } },
+  trainBack: { budget: 2520, mid: 2520, cls: { budget: "2A (AC 2-tier) · booked", mid: "2A (AC 2-tier) · booked" } },
   irctcFee: { budget: 60, mid: 60 },             // per family per booking, approx. convenience fee + GST
   // Eluru <-> Vijayawada: one Innova (CabBazar ₹2,699). Uber only offered 4-seat Go Intercity (₹1,336/car).
   eluruCab: { budget: 2699, mid: 2699 },
@@ -419,8 +420,8 @@ const HOTEL = {
 /* ================= activities ================= */
 // hours include time inside + short local drive; childMax = oldest age that pays the child rate
 const A = {
-  adiyogi: { name: "Adiyogi + 7 pm light show", city: "Chikkaballapur", img: "adiyogi", hrs: 5, adult: 0, child: 0, shared: 150, tags: ["baby ok", "kids love it", "easy for Grandma"], note: "Free entry. 112-ft Shiva face. The 14-minute show starts about 7 pm, so reach by 6:30. About 1.5 h each way from the city; the hours include the drive.", maps: "Adiyogi Shiva Statue Chikkaballapur", src: "travel guides 2026" },
-  nandi: { name: "Nandi Hills", city: "Chikkaballapur", img: "nandi", hrs: 3, adult: 20, child: 10, childMax: 12, shared: 200, tags: ["views", "kids ok"], note: "15 km from Adiyogi, so it pairs well on the same day. Vehicle toll + parking ₹200.", maps: "Nandi Hills", src: "Karnataka Tourism 2026" },
+  adiyogi: { name: "Adiyogi + 7 pm light show", city: "Chikkaballapur", img: "adiyogi", hrs: 3, adult: 0, child: 0, shared: 150, tags: ["baby ok", "kids love it", "easy for Grandma"], note: "Free entry. 112-ft Shiva face. The 14-minute show starts about 7 pm, so reach by 6:30. 15 km from Nandi Hills.", maps: "Adiyogi Shiva Statue Chikkaballapur", src: "travel guides 2026" },
+  nandi: { name: "Nandi Hills", city: "Chikkaballapur", img: "nandi", hrs: 3, adult: 20, child: 10, childMax: 12, shared: 200, tags: ["views", "kids ok"], note: "Hilltop fort and views, 1.5 h from the city. Sunday is busy: reach by 10 am. Vehicle toll + parking ₹200.", maps: "Nandi Hills", src: "Karnataka Tourism 2026" },
   lalbagh: { name: "Lalbagh Garden", city: "Bengaluru", img: "lalbagh", hrs: 2, adult: 50, child: 20, childMax: 12, tags: ["baby ok", "stroller ok"], note: "Glass House, lake, 200-year-old trees.", maps: "Lalbagh Botanical Garden", src: "TravelTriangle" },
   cubbon: { name: "Cubbon Park", city: "Bengaluru", img: "cubbon", hrs: 1.5, adult: 0, child: 0, tags: ["baby ok", "free"], note: "Big shady park, nice for a slow morning.", maps: "Cubbon Park Bengaluru" },
   blrpalace: { name: "Bangalore Palace", city: "Bengaluru", img: "blrpalace", hrs: 1.5, adult: 240, child: 120, childMax: 12, tags: ["kids ok"], note: "Tudor-style palace; audio guide included. Camera ₹675 extra.", maps: "Bangalore Palace", src: "Karnataka Tourism 2026" },
@@ -429,7 +430,7 @@ const A = {
   bannerghatta: { name: "Bannerghatta zoo + safari", city: "Bengaluru", img: "bannerghatta", hrs: 5, adult: 350, child: 200, childMax: 12, closed: [2], tags: ["kids love it", "long day"], note: "Lion and tiger bus safari. Closed Tuesdays. 1 h from the city.", maps: "Bannerghatta Biological Park", src: "listing, date unclear" },
   iskcon: { name: "ISKCON Temple", city: "Bengaluru", img: "iskcon", hrs: 1.5, adult: 0, child: 0, tags: ["baby ok", "free"], note: "Free; evening aarti is busy on weekends.", maps: "ISKCON Temple Bangalore" },
   commercial: { name: "Commercial Street shopping", city: "Bengaluru", img: "commercial", hrs: 2, adult: 0, child: 0, tags: ["shopping"], note: "Clothes and bangles. Shopping money not included.", maps: "Commercial Street Bengaluru" },
-  wonderla: { name: "Wonderla amusement park", city: "Bidadi", img: "wonderla", hrs: 7, adult: 1199, child: 959, childMax: 10, senior: 899, who: "noGB", tags: ["kids love it", "on the way to Mysuru"], note: "On the Mysuru highway. Weekday hours 11 am–6 pm. Prices are online weekday rates and vary by day, so buy online. Child rate is for kids under 140 cm.", maps: "Wonderla Bengaluru", src: "deal sites / District, 2026" },
+  wonderla: { name: "Wonderla amusement park", city: "Bidadi", img: "wonderla", hrs: 7, adult: 1199, child: 959, childMax: 10, senior: 899, who: "noGB", tags: ["booked ✓", "kids love it", "on the way to Mysuru"], note: "On the Mysuru highway. Weekday hours 11 am–6 pm. Prices are online weekday rates and vary by day, so buy online. Child rate is for kids under 140 cm.", maps: "Wonderla Bengaluru", src: "booked (estimate)" },
   srirangapatna: { name: "Srirangapatna (Tipu's palace)", city: "Mysuru", img: "srirangapatna", hrs: 1.5, adult: 25, child: 10, childMax: 12, tags: ["history"], note: "On the highway 15 km before Mysuru; closes 5 pm.", maps: "Daria Daulat Bagh Srirangapatna", src: "estimate" },
   brindavan: { name: "Brindavan Gardens fountain", city: "Mysuru", img: "brindavan", hrs: 2, adult: 50, child: 15, childMax: 10, tags: ["kids love it", "evening"], note: "Musical fountain 6:30–7:30 pm. Hard to make after Wonderla.", maps: "Brindavan Gardens", src: "2026 listing" },
   mysore: { name: "Mysore Palace", city: "Mysuru", img: "mysore", hrs: 2, adult: 100, child: 50, childMax: 18, tags: ["must see", "stroller ok"], note: "Open 10 am–5:30 pm. The lights are only on Sundays/holidays 7–8 pm, so on our dates we see it by day.", maps: "Mysore Palace", src: "GoAsia, Oct 2026" },
@@ -484,8 +485,8 @@ const BUS = {
   1: [ { t: "1:00 pm · APSRTC Super Luxury (2+2 push-back): Eluru → Vijayawada bus stand, 1 h 45 min, direct", a: 101, c: 51, s: 76, live: true },
        { t: "Autos: Vijayawada bus stand → railway station (3 km)", sh: 200 } ],
   2: [ { t: "Cab: Yesvantpur → hotel (morning, with luggage)", sh: 600, shNoG: 350 },
-       { t: "Cab: hotel → Adiyogi → hotel, waits for the 7 pm show (about 130 km)", sh: 5000, shNoG: 3200 } ],
-  3: [ { t: "Uber/Ola and autos around the city", sh: 2000 } ],
+       { t: "Autos for an optional evening outing", sh: 500 } ],
+  3: [ { t: "Cab day out: hotel → Nandi Hills → Adiyogi → hotel, waits through the 7 pm show (about 150 km)", sh: 5500, shNoG: 3500 } ],
   4: [ { t: "Cab: hotel → Wonderla, Bidadi (35 km, luggage in Wonderla cloakroom)", sh: 1400, shNoG: 900 },
        { t: "6:00 pm · cab: Wonderla → Mysuru hotel (115 km)", sh: 5200, shNoG: 3000 } ],
   5: [ { t: "Autos in Mysuru: Chamundi Hills, Palace", sh: 900 },
@@ -515,17 +516,18 @@ const BASE_DAYS = [
             { m: "train", t: "17211 Kondaveedu Express, Vijayawada → Yesvantpur", w: "Departs 5:35 pm · arrives 9:55 am next day" } ],
     plan: ["Reach the station by 4:45 pm; the train starts at 5:35 pm.", "Carry dinner from home (this train has no pantry car).", "Kids on the upper and middle berths, Grandma and Mom with Baby on lower berths."],
     route: ["Eluru", "Vijayawada Junction"] },
-  { n: 2, date: "Sat 26 Dec", dow: 6, title: "Bengaluru · Adiyogi at night", img: "adiyogi", hotel: "blr", stop: 1,
-    legs: [ { m: "cab", t: "Our 7-seater car picks us up at Yesvantpur", w: "9:55 am · hotel check-in, bath, lunch" },
-            { m: "cab", t: "Bengaluru → Adiyogi, Chikkaballapur → back", w: "Leave about 3:30 pm · 60 km each way" } ],
-    plan: ["Rest after the train; early check-in requested.", "Evening: Adiyogi statue and the 7 pm light show.", "Dinner on the way back."],
-    avail: 7, travel: 0, picks: ["adiyogi"], options: ["adiyogi", "nandi", "iskcon", "cubbon"],
-    route: ["Yesvantpur Railway Station", "Adiyogi Shiva Statue Chikkaballapur"] },
-  { n: 3, date: "Sun 27 Dec", dow: 0, title: "Bengaluru city day", img: "blrpalace", hotel: "blr", stop: 1,
-    legs: [ { m: "cab", t: "Around the city in our car", w: "About 60 km · Sunday traffic is lighter" } ],
-    plan: ["A slow city day so Baby and Grandma can rest after the trip.", "Pick 3–4 places below."],
-    avail: 9, travel: 1.5, picks: ["lalbagh", "blrpalace", "vitm", "cubbon"], options: ["lalbagh", "cubbon", "blrpalace", "vitm", "tipupalace", "planetarium", "bannerghatta", "iskcon", "commercial", "nandi"],
-    route: ["Lalbagh Botanical Garden", "Bangalore Palace"] },
+  { n: 2, date: "Sat 26 Dec", dow: 6, title: "Rest day in Bengaluru", img: "cubbon", hotel: "blr", stop: 1,
+    legs: [ { m: "cab", t: "Our car picks us up at Yesvantpur → hotel", w: "9:55 am · early check-in requested" } ],
+    plan: ["We have been travelling for almost a day: sleep, bath, a slow lunch.", "Hanvika and Grandma get a full rest day.", "Optional: a short evening walk or the ISKCON aarti. Nothing is planned by default."],
+    avail: 4, travel: 0, picks: [], options: ["cubbon", "lalbagh", "iskcon", "commercial", "tipupalace"],
+    route: ["Yesvantpur Railway Station", "Malleshwaram Bengaluru"] },
+  { n: 3, date: "Sun 27 Dec", dow: 0, title: "Nandi Hills + Adiyogi", img: "nandi", hotel: "blr", stop: 1,
+    legs: [ { m: "cab", t: "Hotel → Nandi Hills", w: "Leave 8:30 am · about 60 km · 1.5 h" },
+            { m: "cab", t: "Nandi Hills → lunch → Adiyogi", w: "About 15 km · reach Adiyogi by 3:30 pm" },
+            { m: "cab", t: "Adiyogi → hotel", w: "After the 7 pm show · back about 9:30 pm" } ],
+    plan: ["Morning at Nandi Hills: Sunday crowds build up, so reach by 10 am.", "Lunch near Chikkaballapur, a short nap in the car for Hanvika.", "Adiyogi in the afternoon and the 14-minute light show at about 7 pm."],
+    avail: 13, travel: 3, picks: ["nandi", "adiyogi"], options: ["nandi", "adiyogi", "iskcon", "lalbagh", "cubbon"],
+    route: ["Malleshwaram Bengaluru", "Nandi Hills", "Adiyogi Shiva Statue Chikkaballapur", "Malleshwaram Bengaluru"] },
   { n: 4, date: "Mon 28 Dec", dow: 1, title: "Wonderla, then on to Mysuru", img: "wonderla", hotel: "mys", stop: 2,
     legs: [ { m: "cab", t: "Hotel → Wonderla, Bidadi", w: "Check out 9:30 am · 35 km · 1 h" },
             { m: "cab", t: "Wonderla → Mysuru", w: "Leave 6 pm · 115 km on the expressway · about 2 h" } ],
@@ -612,7 +614,7 @@ function applyEarly() {
 }
 
 /* ================= state ================= */
-const LS = "nilgiris-trip-v1";
+const LS = "nilgiris-trip-v2";
 const state = { tier: "budget", view: "group", picks: {}, who: {}, withGma: true, mode: "car", early: false };
 DAYS.forEach(d => { if (d.options) state.picks[d.n] = d.picks.slice(); });
 state.picks[1] = EARLY1.picks.slice();
@@ -835,15 +837,15 @@ function renderTrains() {
   const t = state.tier;
   const T = [
     state.early ? { no: "08637", name: "Howrah–SMVT Bengaluru Special", d: "Thu 24 Dec", from: "Vijayawada", ft: "6:50 am", to: "SMVT Bengaluru", tt: "8:45 pm, same day", dur: "13 h 55 min (daytime)", cls: "3A (AC 3-tier) · 2A full", fare: EARLY_FARE, seats: "33 free in 3A", food: "No pantry: carry 3 meals" } :
-    { no: "17211", name: "Kondaveedu Express", d: "Fri 25 Dec", from: "Vijayawada", ft: "5:35 pm", to: "Yesvantpur (Bengaluru)", tt: "9:55 am, Sat", dur: "16 h 20 min", cls: P.trainOut.cls[t], fare: P.trainOut[t], seats: t === "budget" ? "198 free in 3A" : "24 free in 2A", food: "No pantry: carry dinner" },
-    { no: "07234", name: "Kollam–Kakinada Special", d: "Sat 2 Jan", from: "Podanur (Coimbatore)", ft: "11:12 am", to: "Vijayawada", tt: "12:50 pm, Sun", dur: "25 h 38 min", cls: P.trainBack.cls[t], fare: P.trainBack[t], seats: t === "budget" ? "available in 3A" : "84 free in 2A", food: "No pantry: carry food for 4 meals" },
+    { no: "17211", name: "Kondaveedu Express", d: "Fri 25 Dec", from: "Vijayawada", ft: "5:35 pm", to: "Yesvantpur (Bengaluru)", tt: "9:55 am, Sat", dur: "16 h 20 min", cls: P.trainOut.cls[t], fare: P.trainOut[t], seats: "Booked ✓ · 2A", food: "No pantry: carry dinner" },
+    { no: "07234", name: "Kollam–Kakinada Special", d: "Sat 2 Jan", from: "Podanur (Coimbatore)", ft: "11:12 am", to: "Vijayawada", tt: "12:50 pm, Sun", dur: "25 h 38 min", cls: P.trainBack.cls[t], fare: P.trainBack[t], seats: "Booked ✓ · 2A", food: "No pantry: carry food for 4 meals" },
   ];
   document.getElementById("trains").innerHTML = T.map(x => `<div class="ticket">
     <div class="small muted">${x.d} · ${x.cls}</div>
     <div class="tn">${x.no} ${esc(x.name)}</div>
     <div class="route"><span>${esc(x.from)}<br><span class="muted small">${x.ft}</span></span><span>→</span><span>${esc(x.to)}<br><span class="muted small">${x.tt}</span></span></div>
     <div class="small">${x.dur} · ₹${x.fare.toLocaleString("en-IN")} per berth × ${state.withGma ? 7 : 6} = <b>${inr(x.fare * (state.withGma ? 7 : 6))}</b></div>
-    <div class="small muted">Seats on 28 Nov: ${x.seats} · ${x.food}</div></div>`).join("");
+    <div class="small"><span class="pill live">${x.seats}</span> <span class="muted">${x.food}</span></div></div>`).join("");
 }
 
 /* ================= map ================= */
